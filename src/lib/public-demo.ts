@@ -4,7 +4,7 @@ export function qualifyLead(x:{company:string;email:string;country:string;size:n
   const country=x.country.trim().toLowerCase();
   const territory=/^(uae|united arab emirates|saudi arabia|qatar|kuwait|bahrain|oman)$/.test(country)?'GCC':/^(us|usa|united states)$/.test(country)?'United States':'Manual review';
   const reasons=[x.size>=10?'Team size fits the sample profile.':'Small team: check the scope before routing.',/automat|crm|support|invoice|lead|document/i.test(x.need)?'The requested workflow matches a service.':'Clarify the workflow with the prospect.',territory==='Manual review'?'Location needs human routing.':`Route to the ${territory} team.`];
-  return {score:Math.min(100,30+(x.size>=10?25:10)+(/automat|crm|support|invoice|lead|document/i.test(x.need)?30:5)+(territory!=='Manual review'?15:0)),territory,reasons,followup:`Hi ${x.company.trim()} team,\n\nThanks for telling us about ${x.need.trim()}. Could you share the tools you use today and where the work gets stuck?\n\nPixel AI Solutions`};
+  return {score:Math.min(100,30+(x.size>=10?25:10)+(/automat|crm|support|invoice|lead|document/i.test(x.need)?30:5)+(territory!=='Manual review'?15:0)),territory,reasons,followup:`Hi ${x.company.trim()} team,\n\nThanks for getting in touch. You wrote:\n\n"${x.need.trim()}"\n\nCould you share the tools you use today and where the work gets stuck?\n\nPixel AI Solutions`};
 }
 export function extractInvoice(text:string) {
   if(!text.trim()||text.length>20000) throw Error('Paste invoice text between 1 and 20,000 characters.');
