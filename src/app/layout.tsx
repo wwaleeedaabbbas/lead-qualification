@@ -3,7 +3,9 @@ import { headers } from 'next/headers';
 import Link from 'next/link';
 import './globals.css';
 import './public-demo.css';
-export const metadata:Metadata={title:"Lead Qualification & Follow-up | Pixel AI Solutions",description:"Lead Qualification & Follow-up interactive workflow demo by Pixel AI Solutions.",icons:{icon:'/pixel-p.svg'}};
+export const metadata:Metadata={title:"Lead Qualification & Follow-up | Pixel AI Solutions",description:"Try it live with sample data. Capture an inquiry, check fit and route it to the right person. See how lead context and follow-up stay connected.",
+  // The vercel.app address serves the same page, so search engines are pointed at this one.
+  alternates:{canonical:'https://pixelaisolutions.com/lead-qualification/'},icons:{icon:'/pixel-p.svg'}};
 const NAV=[
   { href: "/", label: "Dashboard" },
   { href: "/routing", label: "Routing" },
